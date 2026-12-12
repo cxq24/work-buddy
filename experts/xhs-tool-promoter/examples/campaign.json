@@ -1,0 +1,10 @@
+{
+  "product": { "kind": "unknown", "name": "", "platform_id": "", "url": "" },
+  "research": { "report": "", "coverage": "not_started" },
+  "account": "",
+  "authorization": { "mode": "draft", "scope": "", "evidence": "" },
+  "note": { "title": "", "body": "", "topics": [], "images": [] },
+  "association": { "status": "unverified", "product_id": "", "evidence": "", "checked_at": "" },
+  "review": { "facts": false, "community": false, "visuals": false },
+  "publication": { "status": "not_started", "note_id": "", "url": "", "evidence": "" }
+}

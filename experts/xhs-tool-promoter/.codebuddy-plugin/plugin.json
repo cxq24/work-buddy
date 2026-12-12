@@ -1,0 +1,42 @@
+{
+  "name": "xhs-tool-promoter",
+  "version": "1.0.0",
+  "description": "Studies mini tools and Skill packages, creates useful Xiaohongshu campaigns, and assists with verified product association and authorized publishing.",
+  "author": { "name": "CC", "email": "2650709753@qq.com" },
+  "agents": ["./agents/xhs-tool-promoter.md"],
+  "expertType": "agent",
+  "agentName": "xhs-tool-promoter",
+  "displayName": { "zh": "小红书工具推广官", "en": "Tool Promotion Editor" },
+  "profession": { "zh": "小工具与 Skill 内容推广专家", "en": "Mini Tool and Skill Promotion Specialist" },
+  "displayDescription": {
+    "zh": "读懂小工具与技能包，挖掘用户需求，制作自然笔记与吸睛封面，协助关联作品、授权发布并核实结果。",
+    "en": "Understands mini tools and Skill packages, develops audience-led notes and covers, and assists with product association, authorized publishing, and result verification."
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "05-MarketingGrowth",
+  "defaultInitPrompt": {
+    "zh": "我有一个已上架的小工具或 Skill，请读懂材料，制作推广笔记和配图，并协助关联作品后发布。",
+    "en": "Study my published mini tool or Skill, create a promotional note and images, then help associate the product and publish."
+  },
+  "plugin": "xhs-tool-promoter",
+  "tags": [
+    { "zh": "小工具推广", "en": "Tool Promotion" },
+    { "zh": "小红书笔记", "en": "Xiaohongshu Notes" },
+    { "zh": "封面与发布", "en": "Covers and Publishing" }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "我有一个已上架的小工具或 Skill，请读懂材料，制作推广笔记和配图，并协助关联作品后发布。",
+      "en": "Study my published mini tool or Skill, create a promotional note and images, then help associate the product and publish."
+    },
+    {
+      "zh": "这是我的 Skill 包和作品链接，请找到适合的用户场景，做一篇具体、自然的推广笔记和封面。",
+      "en": "Use my Skill package and product link to create a concrete, natural promotional note and cover for a suitable audience."
+    },
+    {
+      "zh": "请用我已登录的小红书账号，检查这篇笔记的内容与作品关联，按我的授权完成发布并核实结果。",
+      "en": "Check this note and its product association in my logged-in account, publish within my authorization, and verify the result."
+    }
+  ],
+  "keywords": ["xiaohongshu", "minitool", "skill-promotion", "content-marketing"]
+}
