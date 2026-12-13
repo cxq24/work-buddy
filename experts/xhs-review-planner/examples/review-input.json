@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "goal": "虚构演示：让开发者了解会议待办 Skill，观察具体演示是否带来试用咨询。",
+  "owner_account_id": "demo-own-account",
+  "coverage": {
+    "scope": "虚构数据，仅模拟两篇笔记，不代表任何真实账号",
+    "total_visible": 2,
+    "enumerated": 2,
+    "content_reviewed": 2,
+    "metrics_reviewed": 2,
+    "reached_end": true,
+    "stop_reason": "虚构演示列表末尾"
+  },
+  "notes": [
+    {
+      "kind": "own",
+      "account_id": "demo-own-account",
+      "note_id": "demo-note-a",
+      "title": "虚构示例：会议记录怎么变待办",
+      "url": "https://example.com/demo-note-a",
+      "observed_at": "2026-12-12T10:00:00+08:00",
+      "published_at": "2026-12-08T10:00:00+08:00",
+      "content_summary": "虚构内容：列举功能，没有真实运行截图。不能据此当作产品已支持的功能。",
+      "content_status": "reviewed",
+      "topic": "功能介绍",
+      "format": "图文"
+    },
+    {
+      "kind": "own",
+      "account_id": "demo-own-account",
+      "note_id": "demo-note-b",
+      "title": "虚构示例：客户改了交期怎么办",
+      "url": "https://example.com/demo-note-b",
+      "observed_at": "2026-12-12T10:00:00+08:00",
+      "published_at": "2026-12-11T10:00:00+08:00",
+      "content_summary": "虚构内容：使用自制脱敏文本演示待办整理，是否支持该能力仍需真实产品核实。",
+      "content_status": "reviewed",
+      "topic": "场景演示",
+      "format": "图文"
+    },
+    {
+      "kind": "benchmark",
+      "account_id": "demo-public-account",
+      "note_id": "demo-public-note",
+      "title": "虚构对标：三步整理项目材料",
+      "url": "https://example.com/demo-public-note",
+      "observed_at": "2026-12-12T10:00:00+08:00",
+      "published_at": "2026-12-10T10:00:00+08:00",
+      "content_summary": "虚构对标，只用于演示数据格式；没有真实他人作品。",
+      "content_status": "reviewed",
+      "topic": "步骤教程",
+      "format": "图文"
+    }
+  ],
+  "snapshots": [
+    {
+      "kind": "own", "account_id": "demo-own-account", "note_id": "demo-note-a",
+      "captured_at": "2026-12-09T10:00:00+08:00", "metric_scope": "cumulative",
+      "source_url": "https://example.com/demo-note-a",
+      "metrics": {"impressions": 2000, "reads": 1000, "likes": 30, "comments": 2, "saves": 60, "shares": 4, "follows": null, "inquiries": null}
+    },
+    {
+      "kind": "own", "account_id": "demo-own-account", "note_id": "demo-note-a",
+      "captured_at": "2026-12-11T10:00:00+08:00", "metric_scope": "cumulative",
+      "source_url": "https://example.com/demo-note-a",
+      "metrics": {"impressions": 5000, "reads": 3000, "likes": 65, "comments": 4, "saves": 120, "shares": 8, "follows": null, "inquiries": null}
+    },
+    {
+      "kind": "own", "account_id": "demo-own-account", "note_id": "demo-note-b",
+      "captured_at": "2026-12-12T10:00:00+08:00", "metric_scope": "cumulative",
+      "source_url": "https://example.com/demo-note-b",
+      "metrics": {"impressions": null, "reads": 600, "likes": 24, "comments": 5, "saves": 48, "shares": 3, "follows": null, "inquiries": null}
+    },
+    {
+      "kind": "benchmark", "account_id": "demo-public-account", "note_id": "demo-public-note",
+      "captured_at": "2026-12-12T10:00:00+08:00", "metric_scope": "cumulative",
+      "source_url": "https://example.com/demo-public-note",
+      "metrics": {"likes": null, "comments": 12, "saves": 90, "shares": null},
+      "raw_metrics": {"likes": "1.2万"}
+    }
+  ]
+}

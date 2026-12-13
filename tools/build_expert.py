@@ -1,4 +1,5 @@
 """Validate and build the expert ZIP using the documented WorkBuddy format."""
+import argparse
 import hashlib
 import json
 import re
@@ -43,6 +44,12 @@ def validate(package=PACKAGE):
         assert re.search(r'^name: ' + re.escape(path.stem) + r'$', frontmatter, re.M), 'Frontmatter name mismatch'
         for field in ('description', 'displayName', 'profession'):
             assert re.search(r'^' + field + ':', frontmatter, re.M), 'Missing frontmatter field'
+        for field in ('displayName', 'profession'):
+            block = re.search(r'^' + field + r':\n((?:[ \t]+[^\n]+\n)+)', frontmatter, re.M)
+            assert block, 'Missing localized agent field: ' + field
+            for lang in ('zh', 'en'):
+                value = re.search(r'^\s*' + lang + r':\s*(.+)$', block[1], re.M)
+                assert value and value[1].strip().strip('"\'') == data[field][lang], 'Agent/manifest mismatch: ' + field
         assert not re.search(r'^tools:', frontmatter, re.M), 'Tool permissions belong to the platform'
         for reference in re.findall(r'`(references/[^`]+|scripts/[^`]+|examples/[^`]+)`', text):
             assert (package / reference).is_file(), 'Missing agent resource: ' + reference
@@ -54,15 +61,17 @@ def validate(package=PACKAGE):
     return data
 
 
-def main():
-    data = validate()
-    destination = ROOT / 'dist'
-    destination.mkdir(exist_ok=True)
+def build(package=PACKAGE, destination=None):
+    package = Path(package).resolve()
+    data = validate(package)
+    assert data['name'] == package.name, 'Package directory/name mismatch'
+    destination = Path(destination) if destination is not None else ROOT / 'dist'
+    destination.mkdir(parents=True, exist_ok=True)
     archive = destination / (data['name'] + '-' + data['version'] + '.zip')
     included = []
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as bundle:
-        for path in sorted(PACKAGE.rglob('*')):
-            relative = path.relative_to(PACKAGE)
+        for path in sorted(package.rglob('*')):
+            relative = path.relative_to(package)
             if not path.is_file() or '__pycache__' in relative.parts or path.suffix == '.pyc':
                 continue
             assert not path.is_symlink(), 'Symlinks are unsupported'
@@ -74,8 +83,19 @@ def main():
         assert len(bundle.namelist()) == len(set(bundle.namelist())), 'Duplicate archive entries'
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     archive.with_suffix('.zip.sha256').write_text(digest + '  ' + archive.name + '\n', encoding='utf-8')
-    print(json.dumps({'archive': str(archive), 'files': len(included), 'sha256': digest,
-                      'validation': 'local_documented_format_checks_only'}, indent=2))
+    return {'archive': str(archive), 'files': len(included), 'sha256': digest,
+            'validation': 'local_documented_format_checks_only'}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--package', default=PACKAGE.name,
+                        help='Directory name under experts/ (default: %(default)s)')
+    args = parser.parse_args()
+    package = (ROOT / 'experts' / args.package).resolve()
+    if package.parent != (ROOT / 'experts').resolve():
+        parser.error('Package must be a direct child of experts/')
+    print(json.dumps(build(package), indent=2))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,42 @@
+{
+  "name": "xhs-review-planner",
+  "version": "0.1.1",
+  "description": "Independent assistant by CC for creator account analysis, public benchmark research and original note drafting.",
+  "author": {"name": "CC", "email": "2650709753@qq.com"},
+  "agents": ["./agents/xhs-review-planner.md"],
+  "expertType": "agent",
+  "agentName": "xhs-review-planner",
+  "displayName": {"zh": "小红薯账号运营官", "en": "Little Sweet Potato Account Strategist"},
+  "profession": {"zh": "账号运营与笔记策划专家", "en": "Account Strategy and Content Planning Specialist"},
+  "displayDescription": {
+    "zh": "由 CC 独立开发，帮创作者分析账号笔记、研究公开对标，给出运营建议并写好下一篇原创草稿。",
+    "en": "An independent assistant by CC for creators. Analyzes your notes and public examples, recommends actions and drafts your next post."
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "05-MarketingGrowth",
+  "defaultInitPrompt": {
+    "zh": "请先归纳我登录账号下的全部可访问笔记，结合目标搜索对标，给出运营建议和下一篇草稿。",
+    "en": "Read my accessible notes in the signed-in account, research public benchmarks for my goal, review the evidence, and draft my next note."
+  },
+  "plugin": "xhs-review-planner",
+  "tags": [
+    {"zh": "账号运营", "en": "Account Strategy"},
+    {"zh": "公开对标", "en": "Public Benchmarks"},
+    {"zh": "下篇策划", "en": "Next-note Planning"}
+  ],
+  "quickPrompts": [
+    {
+      "zh": "请先归纳我登录账号下的全部可访问笔记，结合目标搜索对标，给出运营建议和下一篇草稿。",
+      "en": "Read my accessible notes in the signed-in account, research public benchmarks for my goal, review the evidence, and draft my next note."
+    },
+    {
+      "zh": "我想推广自己的工具和 Skill，请归纳已发笔记、搜索相关内容，给出三条改进和下一篇完整草稿。",
+      "en": "Help promote my tools and Skills: summarize my notes, search related content, and deliver three improvements and a complete next-note draft."
+    },
+    {
+      "zh": "这是上轮历史和这次目标，请补齐新数据，复核上轮建议的表现，调整选题并保存本轮进度。",
+      "en": "Use my previous history and current goal, collect new data, review the earlier experiment, adjust topics, and save progress."
+    }
+  ],
+  "keywords": ["creator-tools", "account-strategy", "benchmark-research", "content-planning"]
+}
